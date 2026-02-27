@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Optima Elysium</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0D1F35; --navy2:#1B3A5C; --navy3:#0A1628;
+  --gold:#B8922A; --gold2:#D4A843; --gold3:#F0C050;
+  --teal:#0E8A8A; --teal2:#0ECECE;
+  --white:#FFFFFF; --gray:#8BA0B4; --lgray:#C8D8E8;
+  --green:#00FF88; --blue:#00A8FF;
+  --danger:#FF4444; --warn:#FF8800;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Exo 2',sans-serif}
+#app{width:100%;max-width:430px;height:100dvh;margin:0 auto;position:relative;overflow:hidden;background:var(--navy3)}
+
+/* PARTICLES */
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;max-width:430px;left:50%;transform:translateX(-50%)}
+.particle{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold);opacity:0;animation:float-p linear infinite}
+@keyframes float-p{0%{opacity:0;transform:translateY(100dvh) scale(0)}15%{opacity:.7}85%{opacity:.2}100%{opacity:0;transform:translateY(-50px) scale(1.5)}}
+
+/* SCREENS */
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;transform:translateX(40px);scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.screen.prev{transform:translateX(-40px)}
+
+/* STATUS BAR */
+.status-bar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:44px;background:linear-gradient(to bottom,var(--navy3) 70%,transparent);z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.status-time{font-family:'Rajdhani';font-size:15px;font-weight:600;color:#fff}
+.status-icons{display:flex;gap:5px;align-items:center;font-size:14px}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(10,22,40,.97);backdrop-filter:blur(24px);border-top:1px solid rgba(184,146,42,.2);z-index:200;padding:8px 0 20px;display:flex;justify-content:space-around}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 14px;border-radius:12px;transition:all .2s;position:relative}
+.nav-item.active .nav-icon{filter:none}
+.nav-item.active .nav-lbl{color:var(--gold3)}
+.nav-icon{font-size:22px;filter:grayscale(1) opacity(.5);transition:all .2s}
+.nav-lbl{font-family:'Rajdhani';font-size:9px;font-weight:600;color:var(--gray);letter-spacing:.5px;text-transform:uppercase;transition:color .2s}
+.nav-item.active .nav-icon{filter:none;animation:nav-pulse .4s ease}
+@keyframes nav-pulse{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* ════════════════════════════════════════════════════
+   SCREEN 0 — ONBOARDING
+════════════════════════════════════════════════════ */
+#s0{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;padding:60px 28px;background:radial-gradient(ellipse at 50% 30%,rgba(184,146,42,.12) 0%,transparent 60%),var(--navy3)}
+.ob-logo-zone{position:relative;width:190px;height:190px;display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.ob-glow-bg{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(184,146,42,.25) 0%,transparent 70%);animation:ob-pulse 3s ease-in-out infinite}
+@keyframes ob-pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+.ob-ring{position:absolute;border-radius:50%;border:1px solid rgba(184,146,42,.35)}
+.ob-ring.r1{inset:-10px;animation:spin 9s linear infinite}
+.ob-ring.r2{inset:-22px;border-color:rgba(184,146,42,.18);animation:spin 14s linear infinite reverse}
+.ob-ring.r3{inset:-36px;border-color:rgba(14,206,206,.1);animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ob-crown{font-size:72px;position:relative;z-index:1;animation:float-icon 4s ease-in-out infinite}
+@keyframes float-icon{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.ob-brand{font-family:'Cinzel';font-size:30px;font-weight:700;color:#fff;letter-spacing:4px;text-align:center}
+.ob-tagline{font-family:'Cinzel';font-size:12px;color:var(--gold2);letter-spacing:2.5px;text-align:center;margin-top:6px;margin-bottom:10px}
+.ob-sep{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 28px}
+
+.ob-box{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(184,146,42,.3);border-radius:18px;padding:24px;margin-bottom:20px}
+.ob-box-label{font-family:'Rajdhani';font-size:11px;font-weight:600;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px}
+.ob-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(184,146,42,.4);border-radius:12px;padding:14px 16px;color:#fff;font-family:'Rajdhani';font-size:20px;font-weight:600;letter-spacing:6px;text-align:center;outline:none;transition:border-color .2s}
+.ob-input:focus{border-color:var(--gold2);box-shadow:0 0 20px rgba(184,146,42,.2)}
+.ob-hint{font-family:'Exo 2';font-size:11px;color:var(--gray);text-align:center;margin-top:10px}
+.ob-hint em{color:var(--gold);font-style:normal}
+
+.btn-gold{width:100%;padding:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:14px;color:var(--navy3);font-family:'Rajdhani';font-size:18px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .2s;margin-bottom:10px;box-shadow:0 4px 20px rgba(184,146,42,.3)}
+.btn-gold:active{transform:scale(.97);opacity:.9}
+.btn-ghost{width:100%;padding:13px;background:transparent;border:1px solid rgba(184,146,42,.25);border-radius:14px;color:var(--gray);font-family:'Rajdhani';font-size:14px;cursor:pointer;transition:all .2s}
+.btn-ghost:active{background:rgba(255,255,255,.04)}
+.ob-legal{font-size:10px;color:var(--gray);text-align:center;line-height:1.7;margin-top:14px;opacity:.55}
+
+/* ════════════════════════════════════════════════════
+   SCREEN 1 — HOME / LOBBY
+════════════════════════════════════════════════════ */
+#s1{padding:44px 0 80px}
+
+.home-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 4px}
+.hdr-left .greeting{font-family:'Cinzel';font-size:11px;color:var(--gold);letter-spacing:2px}
+.hdr-left .uname{font-family:'Cinzel';font-size:20px;font-weight:600;color:#fff;margin-top:2px}
+.hdr-right{display:flex;gap:10px}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(184,146,42,.2);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;position:relative;transition:all .2s}
+.icon-btn:active{transform:scale(.9)}
+.badge-dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--gold3);border:2px solid var(--navy3)}
+
+/* XP Ring Avatar */
+.avatar-zone{display:flex;flex-direction:column;align-items:center;padding:20px 0 14px;position:relative}
+.xp-ring-container{position:relative;width:176px;height:176px}
+.xp-ring-svg{position:absolute;inset:0;width:100%;height:100%}
+.avatar-inner{position:absolute;top:14px;left:14px;right:14px;bottom:14px;border-radius:50%;background:radial-gradient(135deg,#1e3f63,#0A1628);border:2px solid rgba(184,146,42,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.avatar-emoji{font-size:56px;line-height:1;margin-top:-4px}
+.lvl-badge{position:absolute;bottom:10px;right:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani';font-size:14px;font-weight:700;color:var(--navy3);border:2.5px solid var(--navy3);box-shadow:0 0 12px rgba(184,146,42,.5)}
+
+.avatar-class{font-family:'Rajdhani';font-size:12px;font-weight:600;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-top:10px}
+.xp-track{width:190px;height:6px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:8px;overflow:hidden}
+.xp-fill{height:100%;width:68%;background:linear-gradient(90deg,var(--gold),var(--gold3));border-radius:3px;animation:xp-glow 2.5s ease-in-out infinite}
+@keyframes xp-glow{0%,100%{box-shadow:0 0 6px var(--gold)}50%{box-shadow:0 0 18px var(--gold3),0 0 30px rgba(240,192,80,.3)}}
+.xp-txt{font-family:'Rajdhani';font-size:10px;color:var(--gray);margin-top:4px;letter-spacing:.5px}
+
+/* Stats chips */
+.stats-row{display:flex;gap:8px;padding:0 16px 16px}
+.stat-chip{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:11px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.stat-chip:active{transform:scale(.95)}
+.sc-val{font-family:'Rajdhani';font-size:19px;font-weight:700;color:#fff}
+.sc-lbl{font-family:'Exo 2';font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.stat-chip.g .sc-val{color:var(--green)}
+.stat-chip.w .sc-val{color:var(--warn)}
+.stat-chip.b .sc-val{color:var(--blue)}
+
+/* Section header */
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sec-title{font-family:'Cinzel';font-size:13px;font-weight:600;color:#fff;letter-spacing:1px}
+.sec-more{font-family:'Rajdhani';font-size:12px;color:var(--gold);cursor:pointer;letter-spacing:.5px}
+
+/* Ability Wheel Grid */
+.wheel-sec{padding:0 16px 16px}
+.wheel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.wheel-item{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.wi-ring{width:60px;height:60px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.wi-ring:active{transform:scale(.88)}
+.wi-ring::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c,var(--gold)) var(--p,0deg),rgba(255,255,255,.07) 0)}
+.wi-ring::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--navy2)}
+.wi-icon{font-size:25px;position:relative;z-index:1}
+.wi-lbl{font-family:'Rajdhani';font-size:10px;font-weight:600;text-align:center;color:var(--lgray);letter-spacing:.3px}
+.wheel-item.locked .wi-ring::before{background:conic-gradient(rgba(255,255,255,.1) 100%,transparent 0)}
+.wheel-item.locked .wi-icon{filter:grayscale(1) opacity(.3)}
+.wheel-item.locked .wi-lbl{color:var(--gray);opacity:.5}
+
+/* Quest Card */
+.quest-sec{padding:0 16px 16px}
+.quest-card{background:linear-gradient(135deg,rgba(27,58,92,.85),rgba(10,22,40,.92));border:1px solid rgba(184,146,42,.22);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.quest-card::after{content:'QUÊTE DU JOUR';position:absolute;top:12px;right:14px;font-family:'Rajdhani';font-size:8px;font-weight:700;color:var(--gold);letter-spacing:2.5px;opacity:.55}
+.quest-title{font-family:'Cinzel';font-size:14px;color:#fff;margin-bottom:12px}
+.qi{display:flex;align-items:center;gap:10px;margin-bottom:9px;cursor:pointer}
+.qi-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:all .2s}
+.qi-check.done{background:var(--gold);border-color:var(--gold)}
+.qi-txt{font-family:'Exo 2';font-size:12px;color:var(--lgray);transition:all .2s}
+.qi-txt.done{text-decoration:line-through;color:var(--gray)}
+.quest-reward{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.qr-lbl{font-family:'Rajdhani';font-size:11px;color:var(--gray)}
+.qr-xp{font-family:'Rajdhani';font-size:17px;font-weight:700;color:var(--green)}
+.qr-bar{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.qr-fill{height:100%;background:var(--green);border-radius:2px;transition:width .5s ease}
+
+/* Community banner */
+.comm-banner{margin:0 16px 16px;background:linear-gradient(135deg,rgba(14,58,90,.9),rgba(27,58,92,.9));border:1px solid rgba(14,206,206,.3);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s}
+.comm-banner:active{transform:scale(.98)}
+.ava-stack{display:flex}
+.mini-ava{width:34px;height:34px;border-radius:50%;border:2px solid var(--navy3);background:var(--navy2);display:flex;align-items:center;justify-content:center;font-size:18px;margin-left:-10px}
+.mini-ava:first-child{margin-left:0}
+.comm-info{flex:1}
+.comm-info strong{font-family:'Rajdhani';font-size:14px;font-weight:600;color:#fff;display:block}
+.comm-info span{font-family:'Exo 2';font-size:11px;color:var(--teal2)}
+.comm-arrow{font-size:20px;color:var(--teal2)}
+
+/* ════════════════════════════════════════════════════
+   SCREEN 2 — BILAN / DASHBOARD
+════════════════════════════════════════════════════ */
+#s2{padding:44px 0 80px}
+.bilan-hdr{padding:18px 20px 16px}
+.bilan-title{font-family:'Cinzel';font-size:24px;font-weight:700;color:#fff}
+.bilan-date{font-family:'Rajdhani';font-size:13px;color:var(--gold);letter-spacing:1.5px;margin-top:4px}
+
+/* Score ring */
+.score-zone{display:flex;align-items:center;gap:18px;margin:0 16px 20px;background:rgba(255,255,255,.03);border:1px solid rgba(184,146,42,.2);border-radius:22px;padding:20px}
+.score-ring{position:relative;width:108px;height:108px;flex-shrink:0}
+.score-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-family:'Cinzel';font-size:30px;font-weight:700;color:#fff}
+.score-denom{font-family:'Rajdhani';font-size:11px;color:var(--gray)}
+.score-info{}
+.score-lbl{font-family:'Cinzel';font-size:15px;color:#fff;margin-bottom:6px}
+.score-desc{font-family:'Exo 2';font-size:11px;color:var(--gray);line-height:1.55}
+.score-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.25);border-radius:20px;padding:4px 11px;margin-top:9px}
+.score-chip span{font-family:'Rajdhani';font-size:11px;font-weight:600;color:var(--green)}
+
+/* Bio grid */
+.bio-sec{padding:0 16px 16px}
+.bio-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bio-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:15px;position:relative;overflow:hidden;cursor:pointer;transition:all .2s}
+.bio-card:active{transform:scale(.96)}
+.bio-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0;background:var(--bc,var(--gold))}
+.bio-icon{font-size:26px;margin-bottom:8px}
+.bio-lbl{font-family:'Rajdhani';font-size:11px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.bio-val{font-family:'Cinzel';font-size:24px;font-weight:600;color:#fff}
+.bio-unit{font-family:'Rajdhani';font-size:11px;color:var(--gray)}
+.bio-tag{display:inline-flex;align-items:center;gap:3px;border-radius:20px;padding:3px 9px;margin-top:7px;font-family:'Rajdhani';font-size:10px;font-weight:600}
+.bio-tag.ok{background:rgba(0,255,136,.1);color:var(--green)}
+.bio-tag.warn{background:rgba(255,136,0,.1);color:var(--warn)}
+.bio-tag.great{background:rgba(0,168,255,.1);color:var(--blue)}
+.bio-spark{height:36px;margin-top:9px;display:flex;align-items:flex-end;gap:2px}
+.spark-bar{flex:1;border-radius:2px 2px 0 0;background:rgba(184,146,42,.25);transition:height .5s}
+.spark-bar.hi{background:var(--gold)}
+
+/* History */
+.hist-sec{padding:0 16px 16px}
+.hist-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:18px}
+.hist-tabs{display:flex;gap:8px;margin-bottom:18px}
+.ht{flex:1;text-align:center;padding:8px;border-radius:10px;font-family:'Rajdhani';font-size:12px;font-weight:600;cursor:pointer;border:none;background:rgba(255,255,255,.05);color:var(--gray);transition:all .2s}
+.ht.active{background:var(--gold);color:var(--navy3)}
+.hist-chart{height:88px;display:flex;align-items:flex-end;gap:5px}
+.hc-bar{flex:1;border-radius:5px 5px 0 0;background:rgba(184,146,42,.2);transition:height .6s ease;cursor:pointer}
+.hc-bar.hi{background:var(--gold)}
+.hc-bar:hover{opacity:.8}
+.hist-xlbl{display:flex;gap:5px;margin-top:7px}
+.hx{flex:1;text-align:center;font-family:'Rajdhani';font-size:9px;color:var(--gray)}
+
+/* AI Insight */
+.ai-insight{margin:0 16px 16px;background:linear-gradient(135deg,rgba(14,142,138,.12),rgba(10,22,40,.9));border:1px solid rgba(14,206,206,.2);border-radius:18px;padding:16px;display:flex;gap:12px}
+.ai-icon{font-size:28px;flex-shrink:0}
+.ai-txt-block{}
+.ai-lbl{font-family:'Rajdhani';font-size:10px;font-weight:600;color:var(--teal2);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.ai-msg{font-family:'Exo 2';font-size:12px;color:var(--lgray);line-height:1.6}
+
+/* ════════════════════════════════════════════════════
+   SCREEN 3 — PROFIL
+════════════════════════════════════════════════════ */
+#s3{padding:44px 0 80px}
+.profil-hero{background:linear-gradient(180deg,rgba(27,58,92,.8) 0%,var(--navy3) 100%);padding:24px 20px 20px;display:flex;flex-direction:column;align-items:center}
+.prof-ava{width:84px;height:84px;border-radius:50%;background:var(--navy2);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:14px;box-shadow:0 0 30px rgba(184,146,42,.35),0 0 60px rgba(184,146,42,.1)}
+.prof-name{font-family:'Cinzel';font-size:21px;font-weight:600;color:#fff}
+.prof-handle{font-family:'Rajdhani';font-size:13px;color:var(--gold);letter-spacing:1.5px;margin-top:4px}
+.prof-since{font-family:'Exo 2';font-size:11px;color:var(--gray);margin-top:5px}
+.prof-badges{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.pb{background:rgba(184,146,42,.13);border:1px solid rgba(184,146,42,.28);border-radius:20px;padding:5px 13px;font-family:'Rajdhani';font-size:11px;font-weight:600;color:var(--gold)}
+
+/* Bio Age */
+.bio-age{margin:16px;background:linear-gradient(135deg,rgba(14,142,138,.15),rgba(10,22,40,.85));border:1px solid rgba(14,206,206,.22);border-radius:22px;padding:22px;display:flex;align-items:center;gap:18px}
+.bav{text-align:center}
+.bav-num{font-family:'Cinzel';font-size:46px;font-weight:700;color:var(--teal2);line-height:1}
+.bav-lbl{font-family:'Rajdhani';font-size:11px;color:var(--gray);letter-spacing:1px;margin-top:4px}
+.bai-right{}
+.bai-title{font-family:'Cinzel';font-size:14px;color:#fff;margin-bottom:6px}
+.bai-desc{font-family:'Exo 2';font-size:11px;color:var(--gray);line-height:1.6}
+.bai-delta{font-family:'Rajdhani';font-size:14px;font-weight:700;color:var(--green);margin-top:9px}
+
+/* Stats hexagonal */
+.prof-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 16px 16px}
+.pstat{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px 8px;text-align:center}
+.pstat-icon{font-size:20px;margin-bottom:5px}
+.pstat-val{font-family:'Cinzel';font-size:18px;font-weight:600;color:#fff}
+.pstat-lbl{font-family:'Rajdhani';font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* Timeline */
+.timeline-sec{padding:0 16px 16px}
+.tl-item{display:flex;gap:12px;margin-bottom:16px}
+.tl-spine{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px;box-shadow:0 0 10px var(--gold)}
+.tl-line{width:2px;flex:1;background:linear-gradient(to bottom,rgba(184,146,42,.4),transparent);margin-top:4px;min-height:20px}
+.tl-card{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:13px;margin-bottom:4px}
+.tl-date{font-family:'Rajdhani';font-size:10px;color:var(--gold);letter-spacing:1px;margin-bottom:3px}
+.tl-ttl{font-family:'Rajdhani';font-size:14px;font-weight:600;color:#fff;margin-bottom:4px}
+.tl-desc{font-family:'Exo 2';font-size:11px;color:var(--gray);line-height:1.5}
+.tl-delta{font-family:'Rajdhani';font-size:12px;font-weight:700;color:var(--green);margin-top:6px}
+
+/* ════════════════════════════════════════════════════
+   SCREEN 4 — COMMUNAUTÉ VIP
+════════════════════════════════════════════════════ */
+#s4{padding:44px 0 80px}
+.comm-hdr{padding:18px 20px 14px}
+.comm-title{font-family:'Cinzel';font-size:24px;font-weight:700;color:#fff}
+.comm-sub{font-family:'Rajdhani';font-size:12px;color:var(--teal2);letter-spacing:1.5px;margin-top:4px}
+
+.live-bar{margin:0 16px 16px;background:rgba(14,142,138,.1);border:1px solid rgba(14,206,206,.2);border-radius:14px;padding:11px 16px;display:flex;align-items:center;gap:10px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px var(--green)}50%{opacity:.4;box-shadow:none}}
+.live-txt{font-family:'Rajdhani';font-size:13px;font-weight:600;color:var(--lgray)}
+.live-txt em{color:var(--green);font-style:normal}
+
+/* Feed */
+.feed{padding:0 16px}
+.feed-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:16px;margin-bottom:12px;cursor:pointer;transition:all .2s}
+.feed-card:active{transform:scale(.98)}
+.fc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.fc-ava{width:40px;height:40px;border-radius:50%;background:var(--navy2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.fc-meta{flex:1}
+.fc-name{font-family:'Rajdhani';font-size:14px;font-weight:600;color:#fff}
+.fc-info{font-family:'Exo 2';font-size:10px;color:var(--gray);margin-top:2px}
+.fc-badge{background:rgba(184,146,42,.15);border:1px solid rgba(184,146,42,.3);border-radius:20px;padding:3px 9px;font-family:'Rajdhani';font-size:9px;font-weight:600;color:var(--gold)}
+.fc-score-block{background:rgba(255,255,255,.04);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.fc-score-big{font-family:'Cinzel';font-size:28px;font-weight:700;color:#fff}
+.fc-score-lbl{font-family:'Rajdhani';font-size:11px;color:var(--gray)}
+.fc-score-bar{flex:1;height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:6px}
+.fc-score-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold3))}
+.fc-msg{font-family:'Exo 2';font-size:12px;color:var(--lgray);line-height:1.6;margin-bottom:12px}
+.fc-reactions{display:flex;gap:8px}
+.reaction{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:5px 11px;font-family:'Rajdhani';font-size:12px;color:var(--gray);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px}
+.reaction:active{background:rgba(184,146,42,.15);border-color:var(--gold);color:var(--gold)}
+.reaction.liked{background:rgba(184,146,42,.12);border-color:rgba(184,146,42,.4);color:var(--gold2)}
+
+/* Leaderboard snippet */
+.lb-card{margin:0 0 12px;background:linear-gradient(135deg,rgba(184,146,42,.08),rgba(10,22,40,.9));border:1px solid rgba(184,146,42,.2);border-radius:18px;padding:16px}
+.lb-title{font-family:'Cinzel';font-size:13px;color:#fff;margin-bottom:12px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{font-family:'Cinzel';font-size:16px;font-weight:700;color:var(--gray);width:28px;text-align:center}
+.lb-rank.gold{color:var(--gold3)}
+.lb-rank.silver{color:#c0c0c0}
+.lb-rank.bronze{color:#cd7f32}
+.lb-ava{width:34px;height:34px;border-radius:50%;background:var(--navy2);border:2px solid rgba(184,146,42,.3);display:flex;align-items:center;justify-content:center;font-size:18px}
+.lb-info{flex:1}
+.lb-name{font-family:'Rajdhani';font-size:13px;font-weight:600;color:#fff}
+.lb-loc{font-family:'Exo 2';font-size:10px;color:var(--gray)}
+.lb-score{font-family:'Cinzel';font-size:15px;font-weight:600;color:var(--gold2)}
+
+/* ════════════════════════════════════════════════════
+   SCREEN 5 — DNA / PHOTOMATON
+════════════════════════════════════════════════════ */
+#s5{padding:44px 0 80px}
+.dna-hdr{padding:18px 20px 16px}
+.dna-title{font-family:'Cinzel';font-size:24px;font-weight:700;color:#fff}
+.dna-sub{font-family:'Rajdhani';font-size:12px;color:var(--gold);letter-spacing:1.5px;margin-top:4px}
+
+/* World map */
+.globe-zone{margin:0 16px 16px;background:linear-gradient(135deg,rgba(10,22,40,.95),rgba(27,58,92,.4));border:1px solid rgba(184,146,42,.2);border-radius:22px;padding:20px;text-align:center;position:relative;overflow:hidden}
+.globe-emoji{font-size:56px;display:block;margin-bottom:10px;animation:float-icon 5s ease-in-out infinite}
+.globe-headline{font-family:'Cinzel';font-size:15px;color:#fff;margin-bottom:8px}
+.globe-desc{font-family:'Exo 2';font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:16px}
+.btn-scan{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:12px;padding:12px 24px;font-family:'Rajdhani';font-size:16px;font-weight:700;color:var(--navy3);cursor:pointer;transition:all .2s;margin:0 auto}
+.btn-scan:active{transform:scale(.95)}
+
+/* Origins breakdown */
+.origins-sec{padding:0 16px 16px}
+.origins-title{font-family:'Cinzel';font-size:14px;color:#fff;margin-bottom:14px}
+.origin-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.ori-flag{font-size:26px;width:38px;text-align:center}
+.ori-info{flex:1}
+.ori-name{font-family:'Rajdhani';font-size:14px;font-weight:600;color:#fff}
+.ori-region{font-family:'Exo 2';font-size:10px;color:var(--gray)}
+.ori-bar-wrap{flex:2;position:relative}
+.ori-bar-bg{height:8px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}
+.ori-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--gold3));transition:width 1s ease}
+.ori-pct{font-family:'Rajdhani';font-size:14px;font-weight:600;color:var(--gold2);min-width:42px;text-align:right}
+
+/* Photo scenario */
+.photo-zone{margin:0 16px 16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:20px}
+.photo-zone-title{font-family:'Cinzel';font-size:13px;color:#fff;margin-bottom:14px}
+.photomaton-mockup{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pm-slot{background:rgba(255,255,255,.05);border:1px dashed rgba(184,146,42,.25);border-radius:14px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .2s}
+.pm-slot:active{transform:scale(.95)}
+.pm-slot .pm-icon{font-size:30px}
+.pm-slot .pm-lbl{font-family:'Rajdhani';font-size:10px;color:var(--gray);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.pm-slot.filled{background:linear-gradient(135deg,rgba(184,146,42,.15),rgba(10,22,40,.8));border-style:solid;border-color:rgba(184,146,42,.35)}
+.pm-slot.filled .pm-icon{font-size:42px}
+
+/* Trait Cards */
+.trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}
+.trait-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.trait-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--tc,var(--gold))}
+.trait-icon{font-size:22px;margin-bottom:7px}
+.trait-name{font-family:'Rajdhani';font-size:11px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.trait-val{font-family:'Cinzel';font-size:16px;font-weight:600;color:#fff}
+.trait-risk{font-family:'Exo 2';font-size:10px;margin-top:4px}
+.trait-risk.low{color:var(--green)}
+.trait-risk.med{color:var(--warn)}
+
+/* ════════ ANIMATIONS ════════ */
+.fade-in{animation:fadein .6s ease forwards}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- STATUS BAR (global) -->
+<div class="status-bar" id="statusBar">
+  <span class="status-time" id="clock">09:41</span>
+  <span class="status-icons">📶 🔋</span>
+</div>
+
+<!-- ════════ SCREEN 0 — ONBOARDING ════════ -->
+<div class="screen active" id="s0">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;padding:60px 28px;background:radial-gradient(ellipse at 50% 30%,rgba(184,146,42,.13) 0%,transparent 55%),var(--navy3)">
+    <div class="ob-logo-zone">
+      <div class="ob-glow-bg"></div>
+      <div class="ob-ring r1"></div>
+      <div class="ob-ring r2"></div>
+      <div class="ob-ring r3"></div>
+      <span class="ob-crown">👑</span>
+    </div>
+    <div class="ob-brand">OPTIMA ELYSIUM</div>
+    <div class="ob-tagline">THE AMEX BLACK OF HEALTH</div>
+    <div class="ob-sep"></div>
+    <div class="ob-box">
+      <div class="ob-box-label">Code d'invitation privé</div>
+      <input class="ob-input" id="codeInput" placeholder="• • • • • • • •" maxlength="10" type="text">
+      <div class="ob-hint">Accès sur invitation uniquement · <em>DEMO2026</em></div>
+    </div>
+    <button class="btn-gold" onclick="enterApp()">Accéder à mon Espace Elite</button>
+    <button class="btn-ghost" onclick="enterApp()">J'ai été parrainé par un membre →</button>
+    <p class="ob-legal">En continuant, vous acceptez nos Conditions d'utilisation<br>et notre Politique de confidentialité médicale (RGPD conforme).</p>
+  </div>
+</div>
+
+<!-- ════════ SCREEN 1 — HOME ════════ -->
+<div class="screen" id="s1">
+  <!-- Header -->
+  <div class="home-header">
+    <div class="hdr-left">
+      <div class="greeting">BIENVENUE,</div>
+      <div class="uname">Dr. Chapon</div>
+    </div>
+    <div class="hdr-right">
+      <div class="icon-btn">🔔<div class="badge-dot"></div></div>
+      <div class="icon-btn">⚙️</div>
+    </div>
+  </div>
+
+  <!-- Avatar XP Ring -->
+  <div class="avatar-zone">
+    <div class="xp-ring-container">
+      <svg class="xp-ring-svg" viewBox="0 0 176 176">
+        <circle cx="88" cy="88" r="80" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="8"/>
+        <circle cx="88" cy="88" r="80" fill="none" stroke="url(#xpGrad)" stroke-width="8"
+          stroke-dasharray="502" stroke-dashoffset="161" stroke-linecap="round"
+          transform="rotate(-90 88 88)" style="filter:drop-shadow(0 0 8px #D4A843)"/>
+        <defs>
+          <linearGradient id="xpGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#B8922A"/>
+            <stop offset="100%" stop-color="#F0C050"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="avatar-inner">
+        <div class="avatar-emoji">🧬</div>
+      </div>
+      <div class="lvl-badge">12</div>
+    </div>
+    <div class="avatar-class">ELITE GUARDIAN</div>
+    <div class="xp-track"><div class="xp-fill"></div></div>
+    <div class="xp-txt">6 820 / 10 000 XP · Prochain rang : Master Vitalist</div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-chip g"><div class="sc-val">87</div><div class="sc-lbl">Score Santé</div></div>
+    <div class="stat-chip b"><div class="sc-val">41</div><div class="sc-lbl">Âge Bio</div></div>
+    <div class="stat-chip w"><div class="sc-val">+3.2</div><div class="sc-lbl">Tendance</div></div>
+  </div>
+
+  <!-- Ability Wheel -->
+  <div class="wheel-sec">
+    <div class="sec-hdr"><span class="sec-title">Modules Actifs</span><span class="sec-more">Tout voir →</span></div>
+    <div class="wheel-grid">
+      <div class="wheel-item unlocked" onclick="goTo(2)">
+        <div class="wi-ring" style="--c:var(--gold);--p:288deg"><span class="wi-icon">🫀</span></div>
+        <div class="wi-lbl">Cardio</div>
+      </div>
+      <div class="wheel-item unlocked" onclick="goTo(2)">
+        <div class="wi-ring" style="--c:var(--green);--p:324deg"><span class="wi-icon">🧪</span></div>
+        <div class="wi-lbl">Biochimie</div>
+      </div>
+      <div class="wheel-item unlocked" onclick="goTo(2)">
+        <div class="wi-ring" style="--c:var(--blue);--p:252deg"><span class="wi-icon">🧠</span></div>
+        <div class="wi-lbl">Neuro</div>
+      </div>
+      <div class="wheel-item unlocked" onclick="goTo(5)">
+        <div class="wi-ring" style="--c:#9B59B6;--p:180deg"><span class="wi-icon">🧬</span></div>
+        <div class="wi-lbl">ADN</div>
+      </div>
+      <div class="wheel-item unlocked" onclick="goTo(3)">
+        <div class="wi-ring" style="--c:var(--gold2);--p:216deg"><span class="wi-icon">📊</span></div>
+        <div class="wi-lbl">Historique</div>
+      </div>
+      <div class="wheel-item unlocked" onclick="goTo(4)">
+        <div class="wi-ring" style="--c:var(--teal2);--p:144deg"><span class="wi-icon">👥</span></div>
+        <div class="wi-lbl">Réseau VIP</div>
+      </div>
+      <div class="wheel-item locked">
+        <div class="wi-ring"><span class="wi-icon">🔬</span></div>
+        <div class="wi-lbl">Microbiome</div>
+      </div>
+      <div class="wheel-item locked">
+        <div class="wi-ring"><span class="wi-icon">😴</span></div>
+        <div class="wi-lbl">Sommeil Pro</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quest Card -->
+  <div class="quest-sec">
+    <div class="sec-hdr"><span class="sec-title">Quêtes du Jour</span><span class="sec-more">3/5 ✓</span></div>
+    <div class="quest-card">
+      <div class="quest-title">Optimisation Semaine 1</div>
+      <div class="qi" onclick="toggleQuest(this)">
+        <div class="qi-check done">✓</div>
+        <div class="qi-txt done">Consulter son rapport de bilan complet</div>
+      </div>
+      <div class="qi" onclick="toggleQuest(this)">
+        <div class="qi-check done">✓</div>
+        <div class="qi-txt done">Partager un insight avec la communauté</div>
+      </div>
+      <div class="qi" onclick="toggleQuest(this)">
+        <div class="qi-check done">✓</div>
+        <div class="qi-txt done">Activer son profil génétique</div>
+      </div>
+      <div class="qi" onclick="toggleQuest(this)">
+        <div class="qi-check"></div>
+        <div class="qi-txt">Programmer son prochain bilan INFINITY</div>
+      </div>
+      <div class="qi" onclick="toggleQuest(this)">
+        <div class="qi-check"></div>
+        <div class="qi-txt">Inviter un proche sur liste d'attente</div>
+      </div>
+      <div class="quest-reward">
+        <div class="qr-lbl">Progression journalière</div>
+        <div class="qr-xp">+340 XP</div>
+        <div class="qr-bar"><div class="qr-fill" style="width:60%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Banner -->
+  <div class="comm-banner" onclick="goTo(4)">
+    <div class="ava-stack">
+      <div class="mini-ava">🧑‍⚕️</div>
+      <div class="mini-ava">👩</div>
+      <div class="mini-ava">🧔</div>
+      <div class="mini-ava">👳</div>
+    </div>
+    <div class="comm-info">
+      <strong>247 membres actifs en ce moment</strong>
+      <span>+18 nouveaux résultats partagés aujourd'hui</span>
+    </div>
+    <div class="comm-arrow">›</div>
+  </div>
+
+  <div style="height:16px"></div>
+</div>
+
+<!-- ════════ SCREEN 2 — BILAN ════════ -->
+<div class="screen" id="s2">
+  <div class="bilan-hdr">
+    <div class="bilan-title">Mon Bilan</div>
+    <div class="bilan-date">📅 DUBAI HEALTHCARE CITY · 27 FÉV 2026</div>
+  </div>
+
+  <!-- Score ring -->
+  <div class="score-zone">
+    <div class="score-ring">
+      <svg viewBox="0 0 108 108">
+        <circle cx="54" cy="54" r="46" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="7"/>
+        <circle cx="54" cy="54" r="46" fill="none" stroke="url(#sg)" stroke-width="7"
+          stroke-dasharray="289" stroke-dashoffset="40" stroke-linecap="round"
+          transform="rotate(-90 54 54)" style="filter:drop-shadow(0 0 6px #00FF88)"/>
+        <defs><linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00FF88"/>
+          <stop offset="100%" stop-color="#00A8FF"/>
+        </linearGradient></defs>
+      </svg>
+      <div class="score-center">
+        <div class="score-num">87</div>
+        <div class="score-denom">/100</div>
+      </div>
+    </div>
+    <div class="score-info">
+      <div class="score-lbl">Score Santé Global</div>
+      <div class="score-desc">Résultats basés sur 42 biomarqueurs analysés en 7 minutes par le robot HEIVA.</div>
+      <div class="score-chip"><span>↑ +4 points vs dernier bilan</span></div>
+    </div>
+  </div>
+
+  <!-- Bio grid -->
+  <div class="bio-sec">
+    <div class="sec-hdr"><span class="sec-title">Biomarqueurs Clés</span><span class="sec-more">Voir les 42 →</span></div>
+    <div class="bio-grid">
+      <div class="bio-card" style="--bc:var(--green)">
+        <div class="bio-icon">🫀</div>
+        <div class="bio-lbl">Fréquence cardiaque</div>
+        <div class="bio-val">62 <span class="bio-unit">bpm</span></div>
+        <div class="bio-tag ok">● Optimal</div>
+        <div class="bio-spark">
+          <div class="spark-bar" style="height:55%"></div>
+          <div class="spark-bar" style="height:62%"></div>
+          <div class="spark-bar" style="height:58%"></div>
+          <div class="spark-bar" style="height:70%"></div>
+          <div class="spark-bar hi" style="height:45%"></div>
+        </div>
+      </div>
+      <div class="bio-card" style="--bc:var(--warn)">
+        <div class="bio-icon">🩸</div>
+        <div class="bio-lbl">Glycémie à jeun</div>
+        <div class="bio-val">98 <span class="bio-unit">mg/dL</span></div>
+        <div class="bio-tag warn">⚠ Limite haute</div>
+        <div class="bio-spark">
+          <div class="spark-bar" style="height:50%"></div>
+          <div class="spark-bar" style="height:70%"></div>
+          <div class="spark-bar" style="height:80%"></div>
+          <div class="spark-bar" style="height:75%"></div>
+          <div class="spark-bar hi" style="height:90%"></div>
+        </div>
+      </div>
+      <div class="bio-card" style="--bc:var(--blue)">
+        <div class="bio-icon">🧪</div>
+        <div class="bio-lbl">Vitamine D</div>
+        <div class="bio-val">68 <span class="bio-unit">ng/mL</span></div>
+        <div class="bio-tag great">✦ Excellent</div>
+        <div class="bio-spark">
+          <div class="spark-bar" style="height:40%"></div>
+          <div class="spark-bar" style="height:55%"></div>
+          <div class="spark-bar" style="height:65%"></div>
+          <div class="spark-bar" style="height:72%"></div>
+          <div class="spark-bar hi" style="height:80%"></div>
+        </div>
+      </div>
+      <div class="bio-card" style="--bc:var(--green)">
+        <div class="bio-icon">💪</div>
+        <div class="bio-lbl">Testostérone</div>
+        <div class="bio-val">740 <span class="bio-unit">ng/dL</span></div>
+        <div class="bio-tag ok">● Optimal</div>
+        <div class="bio-spark">
+          <div class="spark-bar" style="height:60%"></div>
+          <div class="spark-bar" style="height:68%"></div>
+          <div class="spark-bar" style="height:72%"></div>
+          <div class="spark-bar" style="height:65%"></div>
+          <div class="spark-bar hi" style="height:78%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History chart -->
+  <div class="hist-sec">
+    <div class="sec-hdr"><span class="sec-title">Évolution du Score</span></div>
+    <div class="hist-card">
+      <div class="hist-tabs">
+        <button class="ht active" onclick="switchTab(this)">3 mois</button>
+        <button class="ht" onclick="switchTab(this)">6 mois</button>
+        <button class="ht" onclick="switchTab(this)">1 an</button>
+        <button class="ht" onclick="switchTab(this)">Tout</button>
+      </div>
+      <div class="hist-chart">
+        <div class="hc-bar" style="height:62%"></div>
+        <div class="hc-bar" style="height:65%"></div>
+        <div class="hc-bar" style="height:69%"></div>
+        <div class="hc-bar" style="height:74%"></div>
+        <div class="hc-bar" style="height:79%"></div>
+        <div class="hc-bar hi" style="height:87%"></div>
+      </div>
+      <div class="hist-xlbl">
+        <div class="hx">Oct</div><div class="hx">Nov</div><div class="hx">Déc</div>
+        <div class="hx">Jan</div><div class="hx">Fév</div><div class="hx" style="color:var(--gold)">Auj.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI insight -->
+  <div class="ai-insight">
+    <div class="ai-icon">🤖</div>
+    <div class="ai-txt-block">
+      <div class="ai-lbl">Analyse IA · Recommandation</div>
+      <div class="ai-msg">Votre glycémie s'approche du seuil prédiabétique. Réduire les glucides raffinés de 20% pendant 30 jours pourrait ramener ce marqueur à la zone optimale. Score projeté : <strong style="color:var(--green)">91/100</strong>.</div>
+    </div>
+  </div>
+
+  <div style="height:16px"></div>
+</div>
+
+<!-- ════════ SCREEN 3 — PROFIL ════════ -->
+<div class="screen" id="s3">
+  <div class="profil-hero">
+    <div class="prof-ava">🧬</div>
+    <div class="prof-name">Dr. Renan Chapon</div>
+    <div class="prof-handle">@rchapon · ELITE MEMBER</div>
+    <div class="prof-since">Membre depuis Janvier 2026 · Dubai Healthcare City</div>
+    <div class="prof-badges">
+      <div class="pb">👑 Fondateur</div>
+      <div class="pb">⚕️ Médecin</div>
+      <div class="pb">🏆 Top 1%</div>
+    </div>
+  </div>
+
+  <!-- Bio Age -->
+  <div class="bio-age">
+    <div class="bav">
+      <div class="bav-num">41</div>
+      <div class="bav-lbl">ÂGE BIO</div>
+    </div>
+    <div class="bai-right">
+      <div class="bai-title">Âge Biologique</div>
+      <div class="bai-desc">Votre corps fonctionne 7 ans en dessous de votre âge civil grâce à votre hygiène de vie et vos marqueurs épigénétiques.</div>
+      <div class="bai-delta">↓ 7 ans · Top 3% mondial</div>
+    </div>
+  </div>
+
+  <!-- Prof stats -->
+  <div class="prof-stats">
+    <div class="pstat"><div class="pstat-icon">📊</div><div class="pstat-val">4</div><div class="pstat-lbl">Bilans</div></div>
+    <div class="pstat"><div class="pstat-icon">🏆</div><div class="pstat-val">87</div><div class="pstat-lbl">Score Max</div></div>
+    <div class="pstat"><div class="pstat-icon">🔥</div><div class="pstat-val">42j</div><div class="pstat-lbl">Streak</div></div>
+    <div class="pstat"><div class="pstat-icon">👥</div><div class="pstat-val">18</div><div class="pstat-lbl">Connexions</div></div>
+    <div class="pstat"><div class="pstat-icon">⭐</div><div class="pstat-val">6820</div><div class="pstat-lbl">XP Total</div></div>
+    <div class="pstat"><div class="pstat-icon">💊</div><div class="pstat-val">INFTY</div><div class="pstat-lbl">Plan</div></div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-sec">
+    <div class="sec-hdr"><span class="sec-title">Mon Parcours Santé</span></div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-card">
+        <div class="tl-date">27 FÉV 2026 · DUBAÏ</div>
+        <div class="tl-ttl">Bilan INFINITY complet (42 marqueurs)</div>
+        <div class="tl-desc">Robot HEIVA · Dubai Healthcare City · 7 min</div>
+        <div class="tl-delta">Score 87/100 · +4 points ↑</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot" style="background:var(--blue);box-shadow:0 0 10px var(--blue)"></div><div class="tl-line"></div></div>
+      <div class="tl-card">
+        <div class="tl-date">15 JAN 2026 · PARIS</div>
+        <div class="tl-ttl">Bilan PREMIUM (18 marqueurs)</div>
+        <div class="tl-desc">Robot HEIVA · Hôtel de Crillon · 4 min</div>
+        <div class="tl-delta">Score 83/100 · Baseline établie</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-spine"><div class="tl-dot" style="background:var(--teal2);box-shadow:0 0 10px var(--teal2)"></div></div>
+      <div class="tl-card">
+        <div class="tl-date">3 JAN 2026</div>
+        <div class="tl-ttl">Accès Invitation Optima Elysium</div>
+        <div class="tl-desc">Membre fondateur · Code parrain : BHEALTHCARE2026</div>
+        <div class="tl-delta">Rang de départ : Guardian</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ SCREEN 4 — COMMUNAUTÉ ════════ -->
+<div class="screen" id="s4">
+  <div class="comm-hdr">
+    <div class="comm-title">Réseau VIP</div>
+    <div class="comm-sub">INVITATION-ONLY HEALTH COMMUNITY</div>
+  </div>
+
+  <div class="live-bar">
+    <div class="live-dot"></div>
+    <div class="live-txt"><em>247 membres</em> actifs maintenant dans 18 pays</div>
+  </div>
+
+  <div class="feed">
+    <!-- Leaderboard -->
+    <div class="lb-card">
+      <div class="lb-title">🏆 Classement cette semaine</div>
+      <div class="lb-row">
+        <div class="lb-rank gold">1</div>
+        <div class="lb-ava">🧑‍⚕️</div>
+        <div class="lb-info"><div class="lb-name">Dr. Al-Rashid K.</div><div class="lb-loc">Dubaï · Cardiologue</div></div>
+        <div class="lb-score">94</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank silver">2</div>
+        <div class="lb-ava">👩‍💼</div>
+        <div class="lb-info"><div class="lb-name">Sophie M.</div><div class="lb-loc">Paris · CEO</div></div>
+        <div class="lb-score">91</div>
+      </div>
+      <div class="lb-row" style="background:rgba(184,146,42,.05);border-radius:10px;padding:8px">
+        <div class="lb-rank" style="color:var(--gold)">3</div>
+        <div class="lb-ava" style="border-color:var(--gold)">🧬</div>
+        <div class="lb-info"><div class="lb-name">Dr. Chapon R. <span style="color:var(--gold);font-size:10px">(Vous)</span></div><div class="lb-loc">Dubaï · Fondateur</div></div>
+        <div class="lb-score">87</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank bronze">4</div>
+        <div class="lb-ava">🧔</div>
+        <div class="lb-info"><div class="lb-name">Khalid B.</div><div class="lb-loc">Abu Dhabi · Entrepreneur</div></div>
+        <div class="lb-score">85</div>
+      </div>
+    </div>
+
+    <!-- Feed card 1 -->
+    <div class="feed-card">
+      <div class="fc-top">
+        <div class="fc-ava">👩‍💼</div>
+        <div class="fc-meta">
+          <div class="fc-name">Sophie M. <span class="fc-badge">👑 Platinum</span></div>
+          <div class="fc-info">Paris · il y a 2h · Partagé avec les membres</div>
+        </div>
+      </div>
+      <div class="fc-score-block">
+        <div>
+          <div class="fc-score-big">91<span style="font-size:14px;color:var(--gray)">/100</span></div>
+          <div class="fc-score-lbl">Score Santé · Jan 2026</div>
+          <div class="fc-score-bar"><div class="fc-score-fill" style="width:91%"></div></div>
+        </div>
+        <div style="font-size:28px">📈</div>
+      </div>
+      <div class="fc-msg">3e bilan en 4 mois. La progression est visible — cholestérol normalisé, vitamine D à 71 ng/mL. Le robot HEIVA au Crillon reste la meilleure expérience que j'aie jamais vécue.</div>
+      <div class="fc-reactions">
+        <div class="reaction liked" onclick="this.classList.toggle('liked')">👏 14</div>
+        <div class="reaction" onclick="this.classList.toggle('liked')">🔥 8</div>
+        <div class="reaction" onclick="this.classList.toggle('liked')">💬 5</div>
+      </div>
+    </div>
+
+    <!-- Feed card 2 -->
+    <div class="feed-card">
+      <div class="fc-top">
+        <div class="fc-ava">🧔</div>
+        <div class="fc-meta">
+          <div class="fc-name">Khalid B. <span class="fc-badge">⭐ Gold</span></div>
+          <div class="fc-info">Abu Dhabi · il y a 5h</div>
+        </div>
+      </div>
+      <div class="fc-msg">Question à la communauté : est-ce que certains d'entre vous ont constaté une corrélation entre l'âge biologique et la qualité du sommeil dans leurs données Optima ? Mes 3 derniers bilans semblent suggérer ça très clairement. 🧪</div>
+      <div class="fc-reactions">
+        <div class="reaction liked" onclick="this.classList.toggle('liked')">🤔 22</div>
+        <div class="reaction" onclick="this.classList.toggle('liked')">💬 11</div>
+        <div class="reaction" onclick="this.classList.toggle('liked')">❤️ 6</div>
+      </div>
+    </div>
+
+    <!-- Feed card 3 -->
+    <div class="feed-card">
+      <div class="fc-top">
+        <div class="fc-ava">🧑‍⚕️</div>
+        <div class="fc-meta">
+          <div class="fc-name">Dr. Al-Rashid K. <span class="fc-badge">👑 Diamond</span></div>
+          <div class="fc-info">Dubaï · il y a 8h</div>
+        </div>
+      </div>
+      <div class="fc-score-block">
+        <div>
+          <div class="fc-score-big">94<span style="font-size:14px;color:var(--gray)">/100</span></div>
+          <div class="fc-score-lbl">Score Santé · Fév 2026</div>
+          <div class="fc-score-bar"><div class="fc-score-fill" style="width:94%"></div></div>
+        </div>
+        <div style="font-size:28px">🏆</div>
+      </div>
+      <div class="fc-msg">Nouveau record personnel. Ce n'est pas que la santé — c'est la connaissance de soi. Optima m'a changé ma façon d'aborder la médecine, même en tant que cardiologue.</div>
+      <div class="fc-reactions">
+        <div class="reaction liked" onclick="this.classList.toggle('liked')">🙌 31</div>
+        <div class="reaction" onclick="this.classList.toggle('liked')">🔥 19</div>
+        <div class="reaction" onclick="this.classList.toggle('liked')">💬 7</div>
+      </div>
+    </div>
+
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ════════ SCREEN 5 — DNA ════════ -->
+<div class="screen" id="s5">
+  <div class="dna-hdr">
+    <div class="dna-title">Origines & Génétique</div>
+    <div class="dna-sub">PHOTOMATON × ADN × ÉPIGÉNÉTIQUE</div>
+  </div>
+
+  <!-- Globe -->
+  <div class="globe-zone">
+    <span class="globe-emoji">🌍</span>
+    <div class="globe-headline">Découvrez votre carte génétique mondiale</div>
+    <div class="globe-desc">En quelques secondes en photomaton Optima, activez l'analyse de vos origines ancestrales et de vos prédispositions génétiques sur 147 traits.</div>
+    <button class="btn-scan" onclick="scanDNA()">📸 Scanner mon ADN</button>
+  </div>
+
+  <!-- Origins -->
+  <div class="origins-sec">
+    <div class="origins-title">Vos Origines Ancestrales</div>
+    <div class="origin-row">
+      <div class="ori-flag">🇫🇷</div>
+      <div class="ori-info"><div class="ori-name">Europe de l'Ouest</div><div class="ori-region">France · Bretagne · Normandie</div></div>
+      <div class="ori-bar-wrap"><div class="ori-bar-bg"><div class="ori-bar-fill" style="width:62%"></div></div></div>
+      <div class="ori-pct">62%</div>
+    </div>
+    <div class="origin-row">
+      <div class="ori-flag">🇮🇹</div>
+      <div class="ori-info"><div class="ori-name">Europe du Sud</div><div class="ori-region">Italie · Sicile</div></div>
+      <div class="ori-bar-wrap"><div class="ori-bar-bg"><div class="ori-bar-fill" style="width:21%"></div></div></div>
+      <div class="ori-pct">21%</div>
+    </div>
+    <div class="origin-row">
+      <div class="ori-flag">🇸🇾</div>
+      <div class="ori-info"><div class="ori-name">Levant</div><div class="ori-region">Syrie · Liban</div></div>
+      <div class="ori-bar-wrap"><div class="ori-bar-bg"><div class="ori-bar-fill" style="width:11%"></div></div></div>
+      <div class="ori-pct">11%</div>
+    </div>
+    <div class="origin-row">
+      <div class="ori-flag">🌐</div>
+      <div class="ori-info"><div class="ori-name">Autres</div><div class="ori-region">Europe du Nord · Ibérique</div></div>
+      <div class="ori-bar-wrap"><div class="ori-bar-bg"><div class="ori-bar-fill" style="width:6%"></div></div></div>
+      <div class="ori-pct">6%</div>
+    </div>
+  </div>
+
+  <!-- Photomaton mockup -->
+  <div class="photo-zone">
+    <div class="photo-zone-title">📸 Photos Photomaton Génétique</div>
+    <div class="photomaton-mockup">
+      <div class="pm-slot filled"><span class="pm-icon">🧬</span><span class="pm-lbl">Analysée</span></div>
+      <div class="pm-slot filled"><span class="pm-icon">🧪</span><span class="pm-lbl">Traitée</span></div>
+      <div class="pm-slot"><span class="pm-icon">➕</span><span class="pm-lbl">Ajouter</span></div>
+      <div class="pm-slot"><span class="pm-icon">➕</span><span class="pm-lbl">Ajouter</span></div>
+    </div>
+    <p style="font-family:'Exo 2';font-size:11px;color:var(--gray);text-align:center;line-height:1.6">Les photos sont analysées par IA pour détecter des marqueurs morphologiques corrélés à vos données génétiques. Toutes les données restent strictement privées.</p>
+  </div>
+
+  <!-- Trait cards -->
+  <div class="origins-sec" style="padding-bottom:0">
+    <div class="origins-title">Prédispositions Génétiques</div>
+  </div>
+  <div class="trait-grid">
+    <div class="trait-card" style="--tc:var(--green)">
+      <div class="trait-icon">💪</div>
+      <div class="trait-name">Puissance musculaire</div>
+      <div class="trait-val">Élevée</div>
+      <div class="trait-risk low">Profil ACTN3 RR · Sprinter</div>
+    </div>
+    <div class="trait-card" style="--tc:var(--warn)">
+      <div class="trait-icon">🍬</div>
+      <div class="trait-name">Métabolisme glucides</div>
+      <div class="trait-val">Modéré</div>
+      <div class="trait-risk med">Variant TCF7L2 · Vigilance</div>
+    </div>
+    <div class="trait-card" style="--tc:var(--blue)">
+      <div class="trait-icon">☀️</div>
+      <div class="trait-name">Vitamine D</div>
+      <div class="trait-val">Absorption +</div>
+      <div class="trait-risk low">Gène VDR optimal</div>
+    </div>
+    <div class="trait-card" style="--tc:#9B59B6">
+      <div class="trait-icon">🧠</div>
+      <div class="trait-name">Longévité</div>
+      <div class="trait-val">Top 8%</div>
+      <div class="trait-risk low">Télomères longs · FOXO3+</div>
+    </div>
+  </div>
+
+  <div style="height:24px"></div>
+</div>
+
+<!-- ════════ BOTTOM NAV (hidden on screen 0) ════════ -->
+<nav class="bottom-nav" id="bottomNav" style="display:none">
+  <div class="nav-item active" data-screen="1" onclick="goTo(1)">
+    <span class="nav-icon">🏠</span><span class="nav-lbl">Accueil</span>
+  </div>
+  <div class="nav-item" data-screen="2" onclick="goTo(2)">
+    <span class="nav-icon">🧪</span><span class="nav-lbl">Bilan</span>
+  </div>
+  <div class="nav-item" data-screen="3" onclick="goTo(3)">
+    <span class="nav-icon">👤</span><span class="nav-lbl">Profil</span>
+  </div>
+  <div class="nav-item" data-screen="4" onclick="goTo(4)">
+    <span class="nav-icon">👥</span><span class="nav-lbl">Réseau</span>
+  </div>
+  <div class="nav-item" data-screen="5" onclick="goTo(5)">
+    <span class="nav-icon">🧬</span><span class="nav-lbl">ADN</span>
+  </div>
+</nav>
+
+</div><!-- #app -->
+
+<script>
+// ─── CLOCK ──────────────────────────────────────────────
+function updateClock(){
+  const n=new Date();
+  document.getElementById('clock').textContent=
+    n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');
+}
+updateClock();
+setInterval(updateClock,30000);
+
+// ─── PARTICLES ──────────────────────────────────────────
+(function spawnParticles(){
+  const container=document.getElementById('particles');
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.cssText=`
+      left:${Math.random()*100}%;
+      width:${Math.random()<.3?3:2}px;
+      height:${Math.random()<.3?3:2}px;
+      animation-duration:${8+Math.random()*14}s;
+      animation-delay:${-Math.random()*16}s;
+      opacity:${.3+Math.random()*.4}`;
+    container.appendChild(p);
+  }
+})();
+
+// ─── NAVIGATION ─────────────────────────────────────────
+let currentScreen=0;
+
+function enterApp(){
+  const input=document.getElementById('codeInput').value.trim().toUpperCase();
+  // Accept any code for demo
+  goTo(1);
+  document.getElementById('bottomNav').style.display='flex';
+}
+
+function goTo(n){
+  const prev=document.getElementById('s'+currentScreen);
+  const next=document.getElementById('s'+n);
+  if(!next||currentScreen===n)return;
+
+  prev.classList.remove('active');
+  prev.classList.add('prev');
+  setTimeout(()=>prev.classList.remove('prev'),400);
+
+  next.classList.add('active');
+  currentScreen=n;
+
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(el=>{
+    el.classList.toggle('active',parseInt(el.dataset.screen)===n);
+  });
+  // Scroll to top
+  next.scrollTop=0;
+}
+
+// ─── QUEST TOGGLE ───────────────────────────────────────
+function toggleQuest(el){
+  const check=el.querySelector('.qi-check');
+  const txt=el.querySelector('.qi-txt');
+  const wasDone=check.classList.contains('done');
+  check.classList.toggle('done');
+  txt.classList.toggle('done');
+  if(!wasDone) check.textContent='✓'; else check.textContent='';
+  updateQuestProgress();
+}
+
+function updateQuestProgress(){
+  const all=document.querySelectorAll('.qi-check');
+  const done=[...all].filter(c=>c.classList.contains('done')).length;
+  const pct=Math.round(done/all.length*100);
+  document.querySelector('.qr-fill').style.width=pct+'%';
+  const xp=done*80+20*(done>=all.length?1:0)*100;
+  document.querySelector('.qr-xp').textContent='+'+xp+' XP';
+}
+
+// ─── HISTORY TABS ───────────────────────────────────────
+function switchTab(btn){
+  document.querySelectorAll('.ht').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  // Animate bars randomly to simulate different time ranges
+  const bars=document.querySelectorAll('.hc-bar');
+  const sets={
+    '3 mois':[62,65,69,74,79,87],
+    '6 mois':[55,58,60,65,70,77,83,87],
+    '1 an':[45,52,55,60,63,67,72,77,83,87],
+    'Tout':[40,44,50,55,60,63,67,72,77,83,87]
+  };
+  const key=btn.textContent;
+  const vals=sets[key]||sets['3 mois'];
+  bars.forEach((b,i)=>{
+    b.classList.remove('hi');
+    b.style.height=(vals[i]||60)+'%';
+    if(i===bars.length-1)b.classList.add('hi');
+  });
+}
+
+// ─── DNA SCAN ANIMATION ─────────────────────────────────
+function scanDNA(){
+  const btn=document.querySelector('.btn-scan');
+  btn.textContent='⏳ Analyse en cours...';
+  btn.style.opacity='.7';
+  setTimeout(()=>{
+    btn.textContent='✅ Profil ADN activé !';
+    btn.style.background='linear-gradient(135deg,#00AA55,#00FF88)';
+    btn.style.opacity='1';
+    setTimeout(()=>{
+      btn.textContent='📸 Scanner mon ADN';
+      btn.style.background='';
+    },2500);
+  },1800);
+}
+
+// ─── KEYBOARD input — enter app ─────────────────────────
+document.getElementById('codeInput').addEventListener('keydown',function(e){
+  if(e.key==='Enter') enterApp();
+});
+</script>
+</body>
+</html>
